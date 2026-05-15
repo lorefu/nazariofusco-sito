@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nazario Fusco — Pittore</title>
+  <meta name="description" content="Nazario Fusco, pittore e architetto nato a Positano nel 1954. Opere originali disponibili all'acquisto. Spedizioni in Europa e USA.">
+  <meta property="og:title" content="Nazario Fusco — Pittore">
+  <meta property="og:description" content="Vedute intime di Positano dipinte dalla memoria. Opere originali disponibili.">
+  <meta property="og:image" content="images/il-campanile-2.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --cream: #f7f4ef;
+      --warm-white: #fdfcfa;
+      --ink: #1a1814;
+      --ink-light: #4a4640;
+      --ink-muted: #8a8480;
+      --terracotta: #c4704a;
+      --border: rgba(26,24,20,0.12);
+      --border-light: rgba(26,24,20,0.06);
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Jost', sans-serif;
+      --max: 1140px;
+      --pad: clamp(1.5rem, 5vw, 4rem);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-sans); font-weight: 300; background: var(--warm-white); color: var(--ink); font-size: 15px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+
+    /* NAV */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(253,252,250,0.94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-light); padding: 0 var(--pad); }
+    .nav-inner { max-width: var(--max); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .nav-logo { font-family: var(--font-serif); font-size: 19px; font-weight: 400; letter-spacing: 0.02em; color: var(--ink); text-decoration: none; cursor: pointer; }
+    .nav-logo span { font-style: italic; font-weight: 300; color: var(--ink-muted); font-size: 17px; }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-muted); text-decoration: none; transition: color 0.2s; cursor: pointer; }
+    .nav-links a:hover, .nav-links a.active { color: var(--ink); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+    .hamburger span { display: block; width: 22px; height: 1px; background: var(--ink); transition: all 0.3s; }
+
+    /* PAGES */
+    .page { display: none; padding-top: 64px; min-height: 100vh; }
+    .page.active { display: block; }
+    .container { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
+
+    /* HERO */
+    .hero { display: grid; grid-template-columns: 1fr 1fr; min-height: calc(100vh - 64px); }
+    .hero-image { position: relative; overflow: hidden; }
+    .hero-image img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 8s ease; }
+    .hero-image:hover img { transform: scale(1.03); }
+    .hero-image-caption { position: absolute; bottom: 1.5rem; left: 1.5rem; background: rgba(253,252,250,0.9); padding: 0.5rem 1rem; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-light); }
+    .hero-content { display: flex; flex-direction: column; justify-content: center; padding: 4rem clamp(2rem,5vw,5rem); background: var(--cream); }
+    .eyebrow { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 1.5rem; display: block; }
+    .hero-title { font-family: var(--font-serif); font-size: clamp(2.8rem,5vw,4.2rem); font-weight: 300; line-height: 1.1; margin-bottom: 1.5rem; }
+    .hero-title em { font-style: italic; color: var(--ink-muted); }
+    .hero-desc { font-size: 14px; color: var(--ink-light); line-height: 1.9; margin-bottom: 2.5rem; max-width: 380px; }
+    .hero-price { font-family: var(--font-serif); font-size: 13px; color: var(--ink-muted); letter-spacing: 0.05em; margin-bottom: 2rem; border-left: 2px solid var(--terracotta); padding-left: 1rem; }
+    .btn { display: inline-block; font-family: var(--font-sans); font-size: 11px; font-weight: 300; letter-spacing: 0.15em; text-transform: uppercase; text-decoration: none; padding: 14px 28px; border: 1px solid var(--ink); color: var(--ink); background: transparent; cursor: pointer; transition: background 0.25s, color 0.25s; }
+    .btn:hover { background: var(--ink); color: var(--warm-white); }
+    .btn-filled { background: var(--ink); color: var(--warm-white); }
+    .btn-filled:hover { background: var(--ink-light); }
+
+    /* GALLERY */
+    section { padding: 5rem 0; }
+    .section-header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 3rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
+    .section-title { font-family: var(--font-serif); font-size: clamp(1.8rem,3vw,2.4rem); font-weight: 300; font-style: italic; }
+    .link-subtle { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-muted); text-decoration: none; cursor: pointer; border: none; background: none; font-family: var(--font-sans); }
+    .link-subtle:hover { color: var(--ink); }
+
+    /* FILTERS */
+    .filters { display: flex; gap: 0; margin-bottom: 2.5rem; border: 1px solid var(--border); width: fit-content; flex-wrap: wrap; }
+    .filter-btn { font-family: var(--font-sans); font-size: 10px; font-weight: 300; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-muted); background: none; border: none; border-right: 1px solid var(--border); padding: 10px 20px; cursor: pointer; transition: all 0.2s; }
+    .filter-btn:last-child { border-right: none; }
+    .filter-btn:hover { color: var(--ink); background: var(--cream); }
+    .filter-btn.active { color: var(--warm-white); background: var(--ink); }
+
+    /* GRID */
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem 1.5rem; }
+    .artwork-card { cursor: pointer; opacity: 0; transform: translateY(16px); animation: fadeUp 0.5s forwards; }
+    .artwork-card:nth-child(1){animation-delay:.05s} .artwork-card:nth-child(2){animation-delay:.1s} .artwork-card:nth-child(3){animation-delay:.15s} .artwork-card:nth-child(4){animation-delay:.2s} .artwork-card:nth-child(5){animation-delay:.25s} .artwork-card:nth-child(6){animation-delay:.3s} .artwork-card:nth-child(7){animation-delay:.35s} .artwork-card:nth-child(8){animation-delay:.4s} .artwork-card:nth-child(9){animation-delay:.45s} .artwork-card:nth-child(10){animation-delay:.5s} .artwork-card:nth-child(11){animation-delay:.55s}
+    @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+    .artwork-img { width: 100%; aspect-ratio: 4/5; overflow: hidden; background: var(--cream); margin-bottom: 1rem; position: relative; }
+    .artwork-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s ease; }
+    .artwork-card:hover .artwork-img img { transform: scale(1.04); }
+    .artwork-badge { position: absolute; top: 0.75rem; right: 0.75rem; background: var(--warm-white); font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 8px; color: var(--ink-muted); }
+    .artwork-badge.sold { background: var(--ink); color: var(--warm-white); }
+    .artwork-title { font-family: var(--font-serif); font-size: 16px; font-style: italic; font-weight: 400; margin-bottom: 3px; }
+    .artwork-meta { font-size: 11px; color: var(--ink-muted); letter-spacing: 0.03em; }
+    .artwork-price { font-family: var(--font-serif); font-size: 14px; color: var(--terracotta); margin-top: 4px; }
+
+    /* SERIES DIVIDER */
+    .series-label { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-muted); margin: 3rem 0 1.5rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border-light); }
+
+    /* STATS */
+    .stats-bar { display: grid; grid-template-columns: repeat(3,1fr); border: 1px solid var(--border); margin: 4rem 0 0; }
+    .stat { padding: 2.5rem 2rem; border-right: 1px solid var(--border); text-align: center; }
+    .stat:last-child { border-right: none; }
+    .stat-number { font-family: var(--font-serif); font-size: 3rem; font-weight: 300; line-height: 1; margin-bottom: 0.5rem; }
+    .stat-label { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-muted); }
+
+    /* LIGHTBOX */
+    .lightbox { display: none; position: fixed; inset: 0; z-index: 200; background: rgba(26,24,20,0.95); }
+    .lightbox.open { display: flex; }
+    .lightbox-inner { display: flex; width: 100%; height: 100%; }
+    .lightbox-img-wrap { flex: 1; display: flex; align-items: center; justify-content: center; padding: 4rem 3rem; }
+    .lightbox-img-wrap img { max-width: 100%; max-height: 85vh; object-fit: contain; }
+    .lightbox-info { width: 320px; background: var(--cream); padding: 5rem 2.5rem; display: flex; flex-direction: column; justify-content: center; }
+    .lightbox-close { position: absolute; top: 1.5rem; right: 1.5rem; background: none; border: 1px solid rgba(253,252,250,0.3); color: var(--warm-white); width: 40px; height: 40px; cursor: pointer; font-size: 18px; display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
+    .lightbox-close:hover { background: rgba(253,252,250,0.1); }
+    .lightbox-title { font-family: var(--font-serif); font-size: 2rem; font-style: italic; font-weight: 300; margin-bottom: 0.5rem; }
+    .lightbox-sub { font-size: 12px; color: var(--ink-muted); letter-spacing: 0.05em; margin-bottom: 1.5rem; }
+    .lightbox-desc { font-size: 13px; color: var(--ink-light); line-height: 1.9; margin-bottom: 2rem; }
+    .lightbox-price { font-family: var(--font-serif); font-size: 1.6rem; color: var(--terracotta); margin-bottom: 2rem; }
+
+    /* BIO */
+    .bio-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 5rem; align-items: start; padding: 5rem 0; }
+    .bio-portrait { position: sticky; top: 5rem; }
+    .bio-portrait img { width: 100%; aspect-ratio: 3/4; object-fit: cover; display: block; }
+    .bio-portrait-placeholder { width: 100%; aspect-ratio: 3/4; background: var(--cream); display: flex; align-items: center; justify-content: center; }
+    .bio-portrait-caption { font-size: 11px; color: var(--ink-muted); text-align: center; margin-top: 0.75rem; letter-spacing: 0.06em; }
+    .bio-text h1 { font-family: var(--font-serif); font-size: clamp(2.5rem,4vw,3.5rem); font-weight: 300; line-height: 1.1; margin-bottom: 0.5rem; }
+    .bio-text h1 em { font-style: italic; color: var(--ink-muted); }
+    .bio-dates { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 2.5rem; }
+    .bio-text p { font-size: 15px; color: var(--ink-light); line-height: 1.9; margin-bottom: 1.5rem; }
+    .bio-quote { font-family: var(--font-serif); font-size: 1.35rem; font-style: italic; font-weight: 300; line-height: 1.6; color: var(--ink); border-left: 2px solid var(--terracotta); padding: 1rem 0 1rem 1.5rem; margin: 2.5rem 0; }
+    .exhibitions { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--border); }
+    .exhibitions h3 { font-family: var(--font-serif); font-size: 1.1rem; font-style: italic; font-weight: 400; margin-bottom: 1.5rem; }
+    .exhibition-item { display: flex; gap: 1.5rem; padding: 0.75rem 0; border-bottom: 1px solid var(--border-light); font-size: 13px; }
+    .exhibition-year { font-family: var(--font-serif); font-size: 14px; color: var(--terracotta); min-width: 40px; font-weight: 400; }
+    .exhibition-desc { color: var(--ink-light); }
+
+    /* CONTACT */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; padding: 5rem 0; align-items: start; }
+    .contact-info h1 { font-family: var(--font-serif); font-size: clamp(2rem,3.5vw,3rem); font-weight: 300; line-height: 1.15; margin-bottom: 1.5rem; }
+    .contact-info h1 em { font-style: italic; color: var(--ink-muted); }
+    .contact-info p { font-size: 14px; color: var(--ink-light); line-height: 1.9; margin-bottom: 2rem; }
+    .contact-detail { display: flex; gap: 1rem; align-items: center; padding: 1rem 0; border-bottom: 1px solid var(--border-light); font-size: 13px; color: var(--ink-light); }
+    .contact-detail-label { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-muted); min-width: 80px; }
+    .form-group { margin-bottom: 1.5rem; }
+    .form-group label { display: block; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 0.5rem; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px 14px; border: 1px solid var(--border); background: var(--warm-white); color: var(--ink); font-family: var(--font-sans); font-size: 14px; font-weight: 300; outline: none; transition: border-color 0.2s; appearance: none; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--ink); }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-success { display: none; background: var(--cream); border: 1px solid var(--border); padding: 2rem; text-align: center; }
+    .form-success p { font-family: var(--font-serif); font-size: 1.2rem; font-style: italic; color: var(--ink); }
+
+    /* FOOTER */
+    footer { border-top: 1px solid var(--border); padding: 2rem 0; margin-top: 2rem; }
+    .footer-inner { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); display: flex; align-items: center; justify-content: space-between; }
+    .footer-logo { font-family: var(--font-serif); font-size: 15px; font-style: italic; font-weight: 300; color: var(--ink-muted); }
+    .footer-links { display: flex; gap: 2rem; list-style: none; }
+    .footer-links a { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-muted); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--ink); }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .gallery-grid { grid-template-columns: repeat(2,1fr); }
+      .bio-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .bio-portrait { position: static; }
+      .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .nav-links.open { display: flex; flex-direction: column; position: fixed; top: 64px; left: 0; right: 0; background: var(--warm-white); padding: 2rem var(--pad); gap: 1.5rem; border-bottom: 1px solid var(--border); z-index: 99; }
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-image { height: 65vw; }
+      .hero-content { padding: 2.5rem var(--pad); }
+      .stats-bar { grid-template-columns: 1fr; }
+      .stat { border-right: none; border-bottom: 1px solid var(--border); }
+      .stat:last-child { border-bottom: none; }
+      .lightbox-inner { flex-direction: column; }
+      .lightbox-info { width: 100%; padding: 1.5rem; }
+      .lightbox-img-wrap { padding: 2rem 1rem; flex: none; height: 55vh; }
+      .footer-inner { flex-direction: column; gap: 1rem; text-align: center; }
+    }
+    @media (max-width: 480px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo" onclick="showPage('opere')">Nazario Fusco <span>— pittore</span></div>
+    <ul class="nav-links" id="navLinks">
+      <li><a class="active" id="nav-opere" onclick="showPage('opere')">Opere</a></li>
+      <li><a id="nav-bio" onclick="showPage('bio')">Biografia</a></li>
+      <li><a id="nav-contatto" onclick="showPage('contatto')">Contatto</a></li>
+    </ul>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══ OPERE ═══ -->
+<div class="page active" id="page-opere">
+  <div class="hero">
+    <div class="hero-image">
+      <img src="images/il-campanile-2.jpg" alt="Il Campanile II — Nazario Fusco">
+      <div class="hero-image-caption">Opera recente</div>
+    </div>
+    <div class="hero-content">
+      <span class="eyebrow">Opera in evidenza</span>
+      <h1 class="hero-title">Il Campanile <em>II</em></h1>
+      <p class="hero-desc">Lo sguardo dell'architetto sul paese che lo ha formato. I tetti di Positano si stratificano verso il campanile come memorie che si sovrappongono — il mare blu tagliato netto all'orizzonte.</p>
+      <div class="hero-price">Olio su tela &nbsp;·&nbsp; 100 × 70 cm<br><strong>€ 5.500</strong> — spedizione inclusa</div>
+      <button class="btn" onclick="showPage('contatto')">Richiedi informazioni</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <section>
+      <div class="section-header">
+        <h2 class="section-title">Opere disponibili</h2>
+        <button class="link-subtle" onclick="showPage('contatto')">Commissioni private →</button>
+      </div>
+
+      <div class="filters">
+        <button class="filter-btn active" onclick="filterGallery('tutti',this)">Tutti</button>
+        <button class="filter-btn" onclick="filterGallery('scale',this)">Serie Scale</button>
+        <button class="filter-btn" onclick="filterGallery('vedute',this)">Serie Vedute</button>
+        <button class="filter-btn" onclick="filterGallery('grande',this)">Grande formato</button>
+        <button class="filter-btn" onclick="filterGallery('piccolo',this)">Piccolo formato</button>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid">
+
+        <!-- SERIE SCALE -->
+        <div class="artwork-card" data-serie="scale" data-size="grande" onclick="openLightbox('Scalinata','Olio su tela · 90 × 60 cm','A Positano non si cammina, si sale. Fusco guarda dal basso verso l\'alto — la stessa prospettiva di un bambino che risale verso casa tra i muri caldi di pietra.','€ 2.800','images/scalinata.jpg')">
+          <div class="artwork-img"><img src="images/scalinata.jpg" alt="Scalinata"><div class="artwork-badge">Disponibile</div></div>
+          <div class="artwork-title">Scalinata</div>
+          <div class="artwork-meta">Olio su tela · 90 × 60 cm</div>
+          <div class="artwork-price">€ 2.800</div>
+        </div>
+
+        <div class="artwork-card" data-serie="scale" data-size="grande" onclick="openLightbox('Sottoportico','Olio su tela · 80 × 60 cm','La luce filtra da un arco lontano. Le scale conducono verso una luminosità quasi metafisica, i muri vibranti di pennellate grigie e dorate. Un\'opera tra le più intense della serie.','€ 2.400','images/sottoportico.jpg')">
+          <div class="artwork-img"><img src="images/sottoportico.jpg" alt="Sottoportico"><div class="artwork-badge">Disponibile</div></div>
+          <div class="artwork-title">Sottoportico</div>
+          <div class="artwork-meta">Olio su tela · 80 × 60 cm</div>
+          <div class="artwork-price">€ 2.400</div>
+        </div>
+
+        <div class="artwork-card" data-serie="scale" data-size="grande" onclick="openLightbox('Verso il Mare','Olio su tela · 90 × 60 cm','Due scalinate che salgono in direzioni diverse, una porta verde, il mare. La geometria delle scale diventa quasi astratta — il colore è protagonista quanto la forma.','€ 2.800','images/verso-il-mare.jpg')">
+          <div class="artwork-img"><img src="images/verso-il-mare.jpg" alt="Verso il Mare"><div class="artwork-badge">Disponibile</div></div>
+          <div class="artwork-title">Verso il Mare</div>
+          <div class="artwork-meta">Olio su tela · 90 × 60 cm</div>
+          <div class="artwork-price">€ 2.800</div>
+        </div>
+
+        <div class="artwork-card" data-serie="scale" data-size="grande" onclick="openLightbox('L\'Arco','Olio su tela · 80 × 60 cm','Un arco bianco incornicia il mare. Scale su entrambi i lati — due strade che convergono in un unico punto di cielo. Una composizione di rara perfezione geometrica.','€ 2.600','images/larco.jpg')">
+          <div class="artwork-img"><img src="images/larco.jpg" alt="L'Arco"><div class="artwork-badge">Disponibile</div></div>
+          <div class="artwork-title">L'Arco</div>
+          <div class="artwork-meta">Olio su tela · 80 × 60 cm</div>
+          <div class="artwork-price">€ 2.600</div>
+        </div>
+
+        <div class="artwork-card" data-serie="scale" data-size="grande" onclick="openLightbox('Infinito','Olio su tela · 100 × 70 cm','La fuga prospettica più lunga di tutta la produzione di Fusco. Le scale salgono verso l\'invisibile, i muri si chiudono ai lati come parentesi. Un\'opera quasi metafisica.','€ 3.200','images/infinito.jpg')">
+          <div class="artwork-img"><img src="images/infinito.jpg" alt="Infinito"><div class="artwork-badge">Disponibile</div></div>
+          <div class="artwork-title">Infinito</div>
+          <div class="artwork-meta">Olio su tela · 100 × 70 cm</div>
+          <div class="artwork-price">€ 3.200</div>
+        </div>
+
+        <div class="artwork-card" data-serie="scale" data-size="grande" onclick="openLightbox('Le Porte','Olio su tela · 100 × 80 cm','L\'opera più cromaticamente ricca della serie. Una porta verde, una rossa, il mare blu in fondo — e le scale che moltiplicano le possibilità. Come scegliere quale soglia varcare.','€ 4.200','images/le-porte.jpg')">
+          <div class="artwork-img"><img src="images/le-porte.jpg" alt="Le Porte"><div class="artwork-badge">Disponibile</div></div>
+          <div class="artwork-title">Le Porte</div>
+          <div class="artwork-meta">Olio su tela · 100 × 80 cm</div>
+          <div class="artwork-price">€ 4.200</div>
+        </div>
+
+        <div class="artwork-card" data-serie="scale" data-size="grande" onclick="openLightbox('La Porta Rossa','Olio su tela · 90 × 60 cm','Una porta rossa in cima alla scala, un arco aperto sul mare. La semplicità della composizione amplifica la potenza emotiva — ogni elemento è al suo posto esatto.','€ 2.800','images/la-porta-rossa.jpg')">
+          <div class="artwork-img"><img src="images/la-porta-rossa.jpg" alt="La Porta Rossa"><div class="artwork-badge">Disponibile</div></div>
+          <div class="artwork-title">La Porta Rossa</div>
+          <div class="artwork-meta">Olio su tela · 90 × 60 cm</div>
+          <div class="artwork-price">€ 2.800</div>
+        </div>
+
+        <div class="artwork-card" data-serie="scale" data-size="piccolo" onclick="openLightbox('I Vasi','Olio su tela · 60 × 40 cm','L\'unica opera della serie in cui si sente la presenza umana non solo nell\'architettura ma negli oggetti: i vasi di terracotta e ceramica blu disposti su ogni gradino come sentinelle silenziose.','€ 1.400','images/i-vasi.jpg')">
+          <div class="artwork-img"><img src="images/i-vasi.jpg" alt="I Vasi"><div class="artwork-badge">Disponibile</div></div>
+          <div class="artwork-title">I Vasi</div>
+          <div class="artwork-meta">Olio su tela · 60 × 40 cm</div>
+          <div class="artwork-price">€ 1.400</div>
+        </div>
+
+        <!-- SERIE VEDUTE -->
+        <div class="artwork-card" data-serie="vedute" data-size="grande" onclick="openLightbox('I tetti di Positano','Olio su tela · 100 × 70 cm','Una veduta aerea della memoria. I profili dei tetti si sovrappongono come ricordi stratificati di un\'infanzia trascorsa tra quelle scalinate di pietra. Il campanile emerge verso il cielo.','€ 5.500','images/tetti-positano.jpg')">
+          <div class="artwork-img"><img src="images/tetti-positano.jpg" alt="I tetti di Positano"><div class="artwork-badge">Disponibile</div></div>
+          <div class="artwork-title">I tetti di Positano</div>
+          <div class="artwork-meta">Olio su tela · 100 × 70 cm</div>
+          <div class="artwork-price">€ 5.500</div>
+        </div>
+
+        <div class="artwork-card" data-serie="vedute" data-size="grande" onclick="openLightbox('Il Campanile I','Olio su tela · 100 × 70 cm','Lo sguardo si posa sui tetti dal basso verso l\'alto. La sintesi geometrica è massima: forme pure, cielo e mare come bande di colore piatto, il campanile come punto di fuga assoluto.','€ 5.000','images/il-campanile-1.jpg')">
+          <div class="artwork-img"><img src="images/il-campanile-1.jpg" alt="Il Campanile I"><div class="artwork-badge">Disponibile</div></div>
+          <div class="artwork-title">Il Campanile I</div>
+          <div class="artwork-meta">Olio su tela · 100 × 70 cm</div>
+          <div class="artwork-price">€ 5.000</div>
+        </div>
+
+        <div class="artwork-card" data-serie="vedute" data-size="grande" onclick="openLightbox('Positano','Olio su tela · 100 × 70 cm','La veduta più narrativa di Fusco: panni stesi, finestre con persiane blu, arcate aperte sulla strada. Il paese visto da chi lo conosce dall\'interno, non da un balcone di hotel.','€ 5.200','images/positano.jpg')">
+          <div class="artwork-img"><img src="images/positano.jpg" alt="Positano"><div class="artwork-badge">Disponibile</div></div>
+          <div class="artwork-title">Positano</div>
+          <div class="artwork-meta">Olio su tela · 100 × 70 cm</div>
+          <div class="artwork-price">€ 5.200</div>
+        </div>
+
+        <div class="artwork-card" data-serie="vedute" data-size="grande" onclick="openLightbox('Il Campanile II','Olio su tela · 100 × 70 cm','Lo sguardo dell\'architetto sul paese. I tetti si stratificano verso il campanile rosa, il mare tagliato netto come un rettangolo di colore. La composizione più equilibrata della serie vedute.','€ 5.500','images/il-campanile-2.jpg')">
+          <div class="artwork-img"><img src="images/il-campanile-2.jpg" alt="Il Campanile II"><div class="artwork-badge">Disponibile</div></div>
+          <div class="artwork-title">Il Campanile II</div>
+          <div class="artwork-meta">Olio su tela · 100 × 70 cm</div>
+          <div class="artwork-price">€ 5.500</div>
+        </div>
+
+      </div>
+
+      <div class="stats-bar">
+        <div class="stat"><div class="stat-number">12</div><div class="stat-label">Opere in catalogo</div></div>
+        <div class="stat"><div class="stat-number">1973</div><div class="stat-label">Prima esposizione</div></div>
+        <div class="stat"><div class="stat-number">€1.400</div><div class="stat-label">A partire da</div></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ═══ BIOGRAFIA ═══ -->
+<div class="page" id="page-bio">
+  <div class="container">
+    <div class="bio-grid">
+      <div class="bio-portrait">
+        <div class="bio-portrait-placeholder">
+          <div style="text-align:center;padding:2rem;">
+            <p style="font-family:var(--font-serif);font-style:italic;font-size:1rem;color:var(--ink-muted);">Foto dell'artista<br>in arrivo</p>
+          </div>
+        </div>
+        <p class="bio-portrait-caption">Nazario Fusco, Positano</p>
+      </div>
+      <div class="bio-text">
+        <h1>Nazario <em>Fusco</em></h1>
+        <p class="bio-dates">Pittore e Architetto &nbsp;·&nbsp; Positano, 1954</p>
+        <p>Nato a Positano nel 1954, Nazario Fusco cresce immerso nell'architettura stratificata della Costiera Amalfitana — vicoli stretti, scalinate di pietra, tetti bianchi che scendono verso il mare. Questa memoria del corpo diventerà il centro assoluto di tutta la sua opera.</p>
+        <p>Studia al Liceo Artistico di Sorrento sotto la guida del maestro Vincenzo Stinga, dove affina la sensibilità per la luce e la forma. Si laurea poi in Architettura all'Università di Napoli: è questa doppia formazione — pittore e architetto insieme — che rende unico il suo sguardo. Nei suoi quadri si sente la precisione di chi conosce le strutture dall'interno.</p>
+        <div class="bio-quote">
+          "Trasporta sulla tela una visione intima e personale della sua terra, come solo chi è nato tra quelle scale e quei vicoli può avere."
+          <br><br>
+          <small style="font-size:0.75em;font-style:normal;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-muted);">— Critica d'arte, Bruxelles 2016</small>
+        </div>
+        <p>Nelle sue opere non compaiono mai figure umane — eppure si sente il loro respiro ovunque. Nei gradini consumati dal passaggio di generazioni, nelle ombre proiettate sui muri caldi di sole, nei vasi disposti su ogni scalino come segni di vita domestica silenziosa.</p>
+        <p>La sua prima performance pittorica è a Vieste sul Gargano nel 1973. Da allora espone regolarmente in tutta Italia, con crescente riconoscimento da parte della critica. Nel 2001 porta il suo lavoro a New York e Philadelphia. Vive e lavora tra Cagliari e Positano.</p>
+        <div class="exhibitions">
+          <h3>Mostre principali</h3>
+          <div class="exhibition-item"><span class="exhibition-year">2001</span><span class="exhibition-desc">Esposizione a New York e Philadelphia, USA</span></div>
+          <div class="exhibition-item"><span class="exhibition-year">2016</span><span class="exhibition-desc">The Hidden Treasures of Murano and Positano — Bruxelles</span></div>
+          <div class="exhibition-item"><span class="exhibition-year">–</span><span class="exhibition-desc">Esposizioni regolari in Italia — Costiera Amalfitana, Cagliari, Napoli</span></div>
+          <div class="exhibition-item"><span class="exhibition-year">1973</span><span class="exhibition-desc">Prima performance pittorica — Vieste sul Gargano</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CONTATTO ═══ -->
+<div class="page" id="page-contatto">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h1>Acquista<br>un'<em>opera</em></h1>
+        <p>Per acquisti, informazioni su opere specifiche o commissioni private, scrivi direttamente. Rispondiamo entro 48 ore.</p>
+        <p>Le opere più piccole partono da <strong>€ 1.400</strong>. I grandi formati raggiungono <strong>€ 5.500</strong>. Tutti i prezzi includono certificato di autenticità firmato dall'artista.</p>
+        <div class="contact-detail"><span class="contact-detail-label">Spedizioni</span><span>Italia, Europa, Stati Uniti</span></div>
+        <div class="contact-detail"><span class="contact-detail-label">Imballo</span><span>Professionale per opere d'arte, incluso</span></div>
+        <div class="contact-detail"><span class="contact-detail-label">Autenticità</span><span>Certificato firmato dall'artista</span></div>
+        <div class="contact-detail"><span class="contact-detail-label">Pagamento</span><span>Bonifico · PayPal · Carta</span></div>
+        <div class="contact-detail"><span class="contact-detail-label">Commissioni</span><span>Disponibile per opere su commissione</span></div>
+      </div>
+      <div>
+        <form name="contatto" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/grazie.html" id="contactForm">
+          <input type="hidden" name="form-name" value="contatto">
+          <p style="display:none;"><input name="bot-field"></p>
+          <div class="form-group"><label>Nome e cognome</label><input type="text" name="nome" placeholder="Il tuo nome" required></div>
+          <div class="form-group"><label>Indirizzo email</label><input type="email" name="email" placeholder="la.tua@email.com" required></div>
+          <div class="form-group"><label>Paese di residenza</label><input type="text" name="paese" placeholder="es. Italia, Svizzera, USA"></div>
+          <div class="form-group">
+            <label>Opera di interesse</label>
+            <select name="opera">
+              <option value="">— Seleziona —</option>
+              <option>Scalinata (90×60 cm — € 2.800)</option>
+              <option>Sottoportico (80×60 cm — € 2.400)</option>
+              <option>Verso il Mare (90×60 cm — € 2.800)</option>
+              <option>L'Arco (80×60 cm — € 2.600)</option>
+              <option>Infinito (100×70 cm — € 3.200)</option>
+              <option>Le Porte (100×80 cm — € 4.200)</option>
+              <option>La Porta Rossa (90×60 cm — € 2.800)</option>
+              <option>I Vasi (60×40 cm — € 1.400)</option>
+              <option>I tetti di Positano (100×70 cm — € 5.500)</option>
+              <option>Il Campanile I (100×70 cm — € 5.000)</option>
+              <option>Il Campanile II (100×70 cm — € 5.500)</option>
+              <option>Positano (100×70 cm — € 5.200)</option>
+              <option>Commissione privata</option>
+              <option>Informazioni generali</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Messaggio</label><textarea name="messaggio" placeholder="Scrivi qui la tua richiesta..." rows="5"></textarea></div>
+          <button type="submit" class="btn btn-filled" style="width:100%;padding:16px;font-size:11px;">Invia messaggio</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <div class="lightbox-inner">
+    <div class="lightbox-img-wrap"><img id="lb-img" src="" alt=""></div>
+    <div class="lightbox-info">
+      <span class="eyebrow">Opera originale</span>
+      <h2 class="lightbox-title" id="lb-title"></h2>
+      <p class="lightbox-sub" id="lb-sub"></p>
+      <p class="lightbox-desc" id="lb-desc"></p>
+      <p class="lightbox-price" id="lb-price"></p>
+      <button class="btn" onclick="showPage('contatto');closeLightbox();">Richiedi informazioni</button>
+    </div>
+  </div>
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Nazario Fusco — Positano</div>
+    <ul class="footer-links">
+      <li><a href="https://instagram.com" target="_blank">Instagram</a></li>
+      <li><a href="https://facebook.com" target="_blank">Facebook</a></li>
+      <li><a href="https://www.saatchiart.com/account/profile/1059295" target="_blank">Saatchi Art</a></li>
+      <li><a href="mailto:nazariofusco@tiscali.it">nazariofusco@tiscali.it</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    const el = document.getElementById('nav-' + id);
+    if (el) el.classList.add('active');
+    window.scrollTo(0, 0);
+    document.getElementById('navLinks').classList.remove('open');
+  }
+  function toggleMenu() { document.getElementById('navLinks').classList.toggle('open'); }
+  function openLightbox(title, sub, desc, price, img) {
+    document.getElementById('lb-title').textContent = title;
+    document.getElementById('lb-sub').textContent = sub;
+    document.getElementById('lb-desc').textContent = desc;
+    document.getElementById('lb-price').textContent = price;
+    document.getElementById('lb-img').src = img;
+    document.getElementById('lb-img').alt = title;
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('lightbox').addEventListener('click', function(e) {
+    if (e.target === this) closeLightbox();
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  function filterGallery(type, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.artwork-card').forEach(card => {
+      const serie = card.dataset.serie;
+      const size = card.dataset.size;
+      if (type === 'tutti') card.style.display = '';
+      else if (type === 'scale') card.style.display = serie === 'scale' ? '' : 'none';
+      else if (type === 'vedute') card.style.display = serie === 'vedute' ? '' : 'none';
+      else if (type === 'grande') card.style.display = size === 'grande' ? '' : 'none';
+      else if (type === 'piccolo') card.style.display = size === 'piccolo' ? '' : 'none';
+    });
+  }
+  function submitForm() {
+    const nome = document.getElementById('f-nome').value.trim();
+    const email = document.getElementById('f-email').value.trim();
+    if (!nome || !email) { alert('Per favore inserisci nome e email.'); return; }
+    document.getElementById('contactForm').style.display = 'none';
+    document.getElementById('formSuccess').style.display = 'block';
+  }
+  document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+</script>
+</body>
+</html>
