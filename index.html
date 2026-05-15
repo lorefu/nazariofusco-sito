@@ -379,7 +379,11 @@
         <div class="contact-detail"><span class="contact-detail-label">Commissioni</span><span>Disponibile per opere su commissione</span></div>
       </div>
       <div>
-        <form name="contatto" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/grazie.html" id="contactForm">
+        <form action="https://formspree.io/f/xpqbgnwr" method="POST" id="contactForm">
+          <input type="hidden" name="_next" value="https://nazariofusco.netlify.app/grazie.html">
+          <input type="hidden" name="_subject" value="Nuova richiesta — Nazario Fusco">
+          <input type="hidden" name="form-name" value="contatto">
+          <p style="display:none;"><input name="bot-field"></p>
           <input type="hidden" name="form-name" value="contatto">
           <p style="display:none;"><input name="bot-field"></p>
           <div class="form-group"><label>Nome e cognome</label><input type="text" name="nome" placeholder="Il tuo nome" required></div>
